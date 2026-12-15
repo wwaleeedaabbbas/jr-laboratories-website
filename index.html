@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JR Laboratories website</title>
-<meta name="claude:search" content="An animated website, in the blues of its JR monogram logo, for a nutraceutical manufacturer in Karachi. The hero shows a photo of the Karachi facility, a rotating 3D vitamin C molecule sits beside the product ranges, a strip names the marketing partner, a capsule opens as you scroll, and text reveals word by word with smooth scrolling. Sections cover five product ranges with a searchable catalogue of real product photos, how products are made, regulatory approvals and an email enquiry form.">
+<meta name="claude:search" content="An animated website, in the blues of its JR monogram logo, for a nutraceutical manufacturer in Karachi. The hero shows a photo of the Karachi facility, a rotating 3D vitamin C molecule sits beside the product ranges, a strip names the marketing partner, a capsule opens as you scroll, and text reveals word by word with smooth scrolling. Sections cover five product ranges with a searchable catalogue of real product photos, how products are made, regulatory approvals and an enquiry form for email or WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -190,6 +190,7 @@ header .btn{min-height:44px;flex:none}
 
 /* contact */
 .contact{background:var(--mint)}
+.wa{background:#1f9d55}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
 form{display:grid;gap:14px;background:var(--card);padding:clamp(20px,3vw,34px);border-radius:28px;border:1px solid var(--line)}
@@ -354,8 +355,9 @@ footer b{color:#fff}
   <div class="wrap split">
     <div>
       <h2 class="sw">Send us an enquiry</h2>
-      <p class="lead fade">Distributors, pharmacies and doctors are welcome. Write to us by email and our team will get back to you.</p>
+      <p class="lead fade">Distributors, pharmacies and doctors are welcome. Write by email, call us, or message us on WhatsApp.</p>
       <div class="cards">
+        <div class="cbox"><small>Phone and WhatsApp</small><b><a href="tel:+923002011522" style="text-decoration:none">0300 2011522</a></b><small><a href="https://wa.me/923002011522" target="_blank" rel="noopener">Chat on WhatsApp →</a></small></div>
         <div class="cbox"><small>Email</small><b id="em"><a href="mailto:info@jrlaboratories.com" style="text-decoration:none">info@jrlaboratories.com</a></b></div>
         <div class="cbox"><small>Factory and head office</small><b>F-516, SITE, Karachi</b><small><a href="https://www.facebook.com/jrlaboratory/" target="_blank" rel="noopener">JR Laboratories on Facebook →</a></small></div>
       </div>
@@ -373,6 +375,7 @@ footer b{color:#fff}
       <label for="m">Message<textarea id="m" required></textarea></label>
       <div class="row" style="margin-top:4px">
         <button class="btn" type="submit" data-via="email">Send by email</button>
+        <button class="btn wa" type="submit" data-via="wa">Send on WhatsApp</button>
       </div>
       <p id="sent"></p>
     </form>
@@ -382,7 +385,7 @@ footer b{color:#fff}
 <footer>
   <div class="wrap">
     <img src="logo.png" alt="JR Laboratories logo" style="width:96px;height:96px;border-radius:50%;display:block;margin-bottom:18px"><div class="big">JR Laboratories</div>
-    <div><span><b>JR Laboratories</b>, F-516, SITE, Karachi</span><span>Marketing partner: Pharmigo Private Limited</span><span>DRAP approved products</span><span><a href="mailto:info@jrlaboratories.com" style="color:#fff;text-decoration:none">info@jrlaboratories.com</a></span></div>
+    <div><span><b>JR Laboratories</b>, F-516, SITE, Karachi</span><span>Marketing partner: Pharmigo Private Limited</span><span>DRAP approved products</span><span><a href="mailto:info@jrlaboratories.com" style="color:#fff;text-decoration:none">info@jrlaboratories.com</a></span><span><a href="tel:+923002011522" style="color:#fff;text-decoration:none">0300 2011522</a></span></div>
   </div>
 </footer>
 
@@ -577,14 +580,15 @@ if(location.hash.length>1)setTimeout(()=>go(location.hash.slice(1)),300);
 const f=$('#f'),sent=$('#sent');
 f.addEventListener('submit',e=>{
   e.preventDefault();
+  const via=(e.submitter&&e.submitter.dataset.via)||'email';
   const v=id=>document.getElementById(id).value.trim();
   const body=`Name: ${v('n')}\nCompany: ${v('c')}\nEmail: ${v('e')}\nPhone: ${v('t')}\nInterest: ${v('k')}\n\n${v('m')}`;
-  const em='info@jrlaboratories.com';
-  const url=`mailto:${em}?subject=${encodeURIComponent('Enquiry: '+v('k'))}&body=${encodeURIComponent(body)}`;
+  const em='info@jrlaboratories.com',ph='923002011522';
+  const url=via==='wa'?`https://wa.me/${ph}?text=${encodeURIComponent(body)}`:`mailto:${em}?subject=${encodeURIComponent('Enquiry: '+v('k'))}&body=${encodeURIComponent(body)}`;
   sent.style.display='block';sent.innerHTML='';
   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';
-  a.textContent='Open your email app to send your message';
-  sent.append('Your message is ready. ',a,'. ',`If nothing opens, write to ${em}.`);
+  a.textContent=via==='wa'?'Open WhatsApp to send your message':'Open your email app to send your message';
+  sent.append('Your message is ready. ',a,'. ',via==='wa'?'If nothing opens, message 0300 2011522 on WhatsApp.':`If nothing opens, write to ${em}.`);
   a.click();
 });
 }

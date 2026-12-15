@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JR Laboratories website</title>
+<meta name="claude:search" content="An animated website, in the blues of its JR monogram logo, for a nutraceutical manufacturer in Karachi. The hero shows a photo of the Karachi facility, a rotating 3D vitamin C molecule sits beside the product ranges, a strip names the marketing partner, a capsule opens as you scroll, and text reveals word by word with smooth scrolling. Sections cover five product ranges with a searchable catalogue of real product photos, how products are made, regulatory approvals and an email enquiry form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071522);--ink:light-dark(#0c1a26,#eaf3fa);--mute:light-dark(#4b5d6b,#9fb6c8);
+--teal:#13499b;--deep:light-dark(#13499b,#0f2f4d);--mint:light-dark(#e6f3fb,#0d2236);--line:light-dark(#d3e4f0,#1e3a55);
+--coral:#ff6b4a;--card:light-dark(#ffffff,#0b1d2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.03em}
+.logo,.btn,.pill,nav a,.stats b,footer .big,.marq{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif}
+h1{font-size:clamp(40px,6.4vw,84px)}h2{font-size:clamp(32px,4.6vw,56px)}h3{font-size:21px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,9vw,130px);position:relative}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:34em;margin-top:22px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.note b{color:var(--coral)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.w>span{display:inline-block}
+
+/* progress + header */
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--coral);transform-origin:0 50%;transform:scaleX(0);z-index:20}
+header{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:10;width:min(1180px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px #13499b14;transition:transform .4s}
+header.hide{transform:translate(-50%,-120%)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;flex:none}
+.logo img{width:44px;height:44px;border-radius:50%;background:#fff;display:block}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:0 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mute);min-height:44px;display:flex;align-items:center;transition:background .3s,color .3s}
+nav a.on{background:var(--mint);color:var(--ink)}
+header .btn{min-height:44px;flex:none}
+@media(max-width:860px){header .btn{display:none}}
+@media(max-width:600px){.logo span{display:none}nav a{padding:0 10px;font-size:14px}}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--coral);color:#fff;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer;position:relative;overflow:hidden;transition:transform .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+
+/* hero */
+.hero{min-height:100svh;background:var(--deep);color:#fff;display:flex;align-items:center;overflow:hidden;padding-top:110px}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
+.hero .lead{color:#cfe3f2}
+.heroLogo{width:84px;height:84px;border-radius:50%;display:block;margin-bottom:22px;box-shadow:0 10px 30px #00000040}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#ffffff1a;color:#d9ecf8;padding:7px 15px;border-radius:999px;font-size:14px;font-weight:600;margin-bottom:24px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px #ff6b4a40}
+#float{position:absolute;inset:0;z-index:1;pointer-events:none}
+#float svg,#float .fx{position:absolute;will-change:transform}
+.heroArt{position:relative;max-width:460px;width:100%;justify-self:center}
+.heroPhoto{margin:0;border-radius:30px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px #00000066;position:relative}
+.heroPhoto img{width:100%;height:115%;object-fit:cover;display:block}
+.heroPhoto figcaption{position:absolute;right:14px;bottom:14px;background:#0b1d2ecc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px}
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.molCard{position:relative;width:clamp(170px,20vw,230px);aspect-ratio:1;border-radius:26px;background:#0f2f4dd9;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff26;box-shadow:0 20px 50px #00000055}
+@media(max-width:600px){.rhead{grid-template-columns:minmax(0,1fr)}.molCard{justify-self:start}}
+/* partner strip */
+.pbar{background:var(--card);border-bottom:1px solid var(--line)}
+.pbar .wrap{display:flex;align-items:center;gap:clamp(18px,4vw,48px);flex-wrap:wrap;padding-block:26px}
+.pbar .who{display:flex;align-items:center;gap:14px}
+.pbar small{display:block;color:var(--mute);font-size:13px;font-weight:600}
+.pbar b{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:19px}
+.pbar img{width:52px;height:52px;border-radius:50%}
+.pbar .x{width:1px;height:44px;background:var(--line)}
+.pmark{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#13499b,#27a8df);color:#fff;display:grid;place-items:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px}
+.pbar a.lk{margin-left:auto;color:#13499b;font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center}
+:root[data-theme=dark] .pbar a.lk{color:#7cc9f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pbar a.lk{color:#7cc9f0}}
+.molCard canvas{width:100%;height:100%;display:block}
+.molCard .cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-weight:700;color:#fff;font-size:13px;margin:0}
+.heroArt .cap span{font-weight:500;color:#b5d3ea;font-size:13px}
+.fx{position:absolute;font-weight:600;color:#ffffff30;font-size:clamp(14px,1.6vw,22px);white-space:nowrap}
+#float .rc{filter:drop-shadow(0 18px 18px #00000055)}
+.scrollcue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;font-size:13px;color:#b5d3ea;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scrollcue span{width:22px;height:34px;border:2px solid #b5d3ea;border-radius:12px;position:relative}
+.scrollcue span::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:cue 1.6s infinite}
+@keyframes cue{to{transform:translate(-50%,12px);opacity:0}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.heroArt{max-width:340px}}
+
+/* marquee */
+.marq{background:var(--bg);color:var(--ink);border-block:1px solid var(--line);overflow:hidden;padding:16px 0;white-space:nowrap;font-weight:600;font-size:clamp(17px,2vw,22px)}
+.marq sub{font-size:.65em}.marq em{font-style:normal;color:var(--mute);font-weight:500}
+.marq div{display:inline-flex;gap:40px;padding-right:40px;animation:mq 24s linear infinite}
+.marq svg{width:34px;height:34px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-100%)}}
+
+/* capsule story */
+.story{background:var(--mint);height:300vh}
+.story .pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:30px;max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px);overflow:hidden}
+.story .stage{position:relative;aspect-ratio:1;width:100%;max-width:520px;justify-self:center}
+.story .stage svg{width:100%;height:100%;overflow:visible}
+.slides{position:relative;min-height:260px}
+.slides article{position:absolute;inset:0;opacity:0}
+.slides article:first-child{opacity:1}
+.slides b{color:var(--coral);font-size:15px;display:block;margin-bottom:12px}
+.dots{display:flex;gap:8px;margin-top:22px}
+.dots i{height:6px;width:26px;border-radius:3px;background:var(--line);transition:background .3s,width .3s}
+.dots i.on{background:var(--teal);width:44px}
+@media(max-width:820px){.story .pin{grid-template-columns:minmax(0,1fr);align-content:center;padding-top:80px}.story .stage{max-width:280px}.slides{min-height:220px}}
+
+/* category cards */
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:44px;perspective:900px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:12px;text-decoration:none;transform-style:preserve-3d;transition:box-shadow .3s;position:relative;overflow:hidden}
+.cat:hover{box-shadow:0 24px 50px #13499b26}
+.cat .ic{width:100%;aspect-ratio:4/3;border-radius:18px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.cat .ic img{width:100%;height:100%;object-fit:contain;padding:8px;transition:transform .5s}
+.cat:hover .ic img{transform:scale(1.05)}
+.cat .ic svg{width:64px;height:64px;max-width:80px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cat:hover .ic svg{transform:scale(1.06)}
+.cat small{color:var(--mute);font-size:15px}
+.cat em{font-style:normal;font-weight:700;color:var(--coral);font-size:14px;margin-top:auto}
+@media(max-width:1100px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.cats{grid-template-columns:minmax(0,1fr)}}
+
+/* horizontal products */
+.hz{background:var(--deep);color:#fff;overflow:hidden}
+.hz .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.hz .lead{color:#cfe3f2}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #ffffff40;background:transparent;color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:background .3s,color .3s}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--teal)}
+.search{display:grid;gap:6px;font-size:14px;font-weight:600;color:#cfe3f2;min-width:min(100%,280px)}
+.search input{background:#ffffff14;border:1.5px solid #ffffff33;color:#fff;border-radius:999px;padding:0 18px}
+.search input::placeholder{color:#b5d3ea}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-top:30px}
+.pc{background:#fff;color:#0c1a26;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 20px 40px #00000040}
+.pc img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;padding:10px;display:block}
+.pc div{padding:12px 16px 16px;border-top:1px solid #e6edf3;display:grid;gap:4px}
+.pc b{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:16px;line-height:1.25}
+.pc small{color:#4b5d6b;font-size:13px}
+.pc .tag{background:#e6f3fb;color:#13499b}
+.more{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
+.more .btn{color:#fff}
+.more span{color:#b5d3ea;font-size:14px}
+.empty{color:#cfe3f2;padding:30px 0}
+.track{display:flex;gap:18px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+.prod{flex:0 0 clamp(240px,26vw,300px);scroll-snap-align:start;background:#ffffff10;border:1px solid #ffffff22;border-radius:26px;overflow:hidden;transition:transform .4s,background .3s}
+.prod:hover{transform:translateY(-6px);background:#ffffff1a}
+.prod .pic{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,#2a8fd0,transparent 70%)}
+.prod .pic svg{width:44%;animation:bob 5s ease-in-out infinite}
+.prod:nth-child(2n) .pic svg{animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+.prod .txt{padding:20px;display:grid;gap:6px}
+.prod small{color:#b5d3ea}
+.tag{font-size:13px;font-weight:700;color:var(--teal);background:#e6f3fb;padding:3px 10px;border-radius:999px;justify-self:start}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid #ffffff40;background:transparent;color:#fff;font:inherit;font-size:20px;cursor:pointer}
+.hz .note{color:#b5d3ea}
+
+/* process line */
+.proc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:50px;align-items:start}
+.line{position:relative;padding-left:64px}
+.line .rail{position:absolute;left:21px;top:10px;bottom:10px;width:4px;border-radius:2px;background:var(--line)}
+.line .fill{position:absolute;left:21px;top:10px;width:4px;border-radius:2px;background:var(--teal);height:0}
+.line .runner{position:absolute;left:-8px;top:8px;width:62px}.line .runner svg{width:62px;display:block;transform:rotate(90deg)}
+.line article{padding:6px 0 40px}
+.line article b{font-size:22px;display:block;margin-bottom:6px}
+.line article p{color:var(--mute)}
+@media(max-width:820px){.proc{grid-template-columns:minmax(0,1fr)}}
+
+/* docs */
+.docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+.doc{border:1px solid var(--line);border-radius:26px;padding:26px;display:grid;gap:12px;background:var(--card);position:relative;overflow:hidden}
+.doc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff55 50%,transparent 60%);transform:translateX(-100%);transition:transform .8s}
+.doc:hover::after{transform:translateX(100%)}
+.doc p{color:var(--mute);font-size:15px}
+.doc span{font-size:13px;font-weight:700;color:var(--coral)}
+.seal{width:56px;height:56px}
+@media(max-width:960px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.docs{grid-template-columns:minmax(0,1fr)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.stats div{background:var(--deep);color:#fff;border-radius:26px;padding:30px}
+.stats b{font-size:clamp(40px,5vw,64px);display:block;line-height:1}
+.stats span{color:#cfe3f2}
+@media(max-width:700px){.stats{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact{background:var(--mint)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:14px;background:var(--card);padding:clamp(20px,3vw,34px);border-radius:28px;border:1px solid var(--line)}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%;transition:border-color .3s}
+input:focus,textarea:focus,select:focus{border-color:var(--teal)}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;gap:12px;margin-top:30px}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:grid;gap:2px}
+.cbox b{font-size:18px}
+.cbox small{color:var(--mute)}
+.wa{background:#1f9d55}
+#sent{display:none;background:var(--mint);border-radius:14px;padding:14px;font-weight:600}
+
+.fac{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,70px);align-items:center}
+.facimg{margin:0;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px #13499b30;aspect-ratio:3/4;max-height:620px}
+.facimg img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08)}
+.partner{margin-top:30px;border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:grid;gap:4px;background:var(--card)}
+.partner small{color:var(--mute);font-weight:600}
+.partner b{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:22px}
+.partner p{color:var(--mute)}
+.partner a{color:#13499b;font-weight:700;margin-top:6px;text-decoration:none}
+@media(max-width:760px){.fac{grid-template-columns:minmax(0,1fr)}.facimg{max-height:460px}}
+footer{background:var(--deep);color:#cfe3f2;padding-block:50px;font-size:14px;overflow:hidden}
+footer .big{font-size:clamp(48px,11vw,150px);font-weight:800;color:#ffffff14;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+footer .wrap>div{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
+footer b{color:#fff}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header id="hdr">
+  <a class="logo" href="#home"><img src="logo.png" alt="JR Laboratories logo"><span>JR Laboratories</span></a>
+  <nav id="nav">
+    <a href="#ranges">Products</a>
+    <a href="#process">Process</a>
+    <a href="#quality">Quality</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn" href="#contact">Enquire</a>
+</header>
+
+<section class="hero" id="home">
+  <div id="float"></div>
+  <div class="wrap">
+    <div>
+      <img class="heroLogo" src="logo.png" alt=""><span class="pill"><i></i>DRAP approved nutraceuticals</span>
+      <h1 class="sw">Made in our own plant in Karachi.</h1>
+      <p class="lead fade">JR Laboratories manufactures nutraceutical syrups, sachets and tablets at F-516, SITE, Karachi, from imported raw material to the finished pack. Our products reach the market through our partner, Pharmigo.</p>
+      <div class="row fade">
+        <a class="btn" href="#ranges">Explore products</a>
+        <a class="btn ghost" href="#contact">Send an enquiry</a>
+      </div>
+    </div>
+    <div class="heroArt" id="heroArt">
+      <figure class="heroPhoto"><img src="factory.jpg" alt="Corridor inside the JR Laboratories facility in Karachi with the JR Laboratories sign"><figcaption>Our facility, F-516, SITE, Karachi</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pbar" aria-label="Manufacturer and marketing partner">
+  <div class="wrap">
+    <div class="who"><img src="logo.png" alt="JR Laboratories logo"><div><small>Manufactured by</small><b>JR Laboratories</b></div></div>
+    <span class="x" aria-hidden="true"></span>
+    <div class="who"><span class="pmark">P</span><div><small>Marketing partner</small><b>Pharmigo Private Limited</b></div></div>
+    <a class="lk" href="https://pk.linkedin.com/company/pharmigo-private-limited" target="_blank" rel="noopener">Pharmigo on LinkedIn →</a>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div><div id="mq2"></div></div>
+
+<section class="story" id="story">
+  <div class="pin">
+    <div class="stage">
+      <svg viewBox="0 0 400 400" id="capSvg" aria-label="A capsule opening to release its contents" role="img">
+        <defs>
+          <linearGradient id="sA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f73"/><stop offset="1" stop-color="#e8553a"/></linearGradient>
+          <linearGradient id="sB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8fd0"/><stop offset="1" stop-color="#13499b"/></linearGradient>
+        </defs>
+        <ellipse cx="200" cy="350" rx="130" ry="12" fill="#13499b" opacity=".15"/>
+        <g id="grains"></g>
+        <defs>
+          <linearGradient id="rl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2f50"/><stop offset=".22" stop-color="#1f5f95"/><stop offset=".42" stop-color="#4f94cc"/><stop offset=".75" stop-color="#1f5f95"/><stop offset="1" stop-color="#0b2f50"/></linearGradient>
+          <linearGradient id="rr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9eacb8"/><stop offset=".22" stop-color="#e3e9ee"/><stop offset=".42" stop-color="#ffffff"/><stop offset=".75" stop-color="#e3e9ee"/><stop offset="1" stop-color="#9eacb8"/></linearGradient>
+          <radialGradient id="gr" cx=".35" cy=".35"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1e9d8"/><stop offset="1" stop-color="#c9b98f"/></radialGradient>
+          <filter id="sb"><feGaussianBlur stdDeviation="2"/></filter>
+        </defs>
+        <g id="capL"><path d="M204 160h-84a40 40 0 0 0 0 80h84z" fill="url(#rl)"/><rect x="92" y="175" width="100" height="8" rx="4" fill="#fff" opacity=".7" filter="url(#sb)"/></g>
+        <g id="capR"><path d="M196 156h84a44 44 0 0 1 0 88h-84z" fill="url(#rr)"/><path d="M196 156v88" stroke="#00000025" stroke-width="2"/><rect x="204" y="171" width="92" height="9" rx="4.5" fill="#fff" opacity=".9" filter="url(#sb)"/></g>
+      </svg>
+    </div>
+    <div>
+      <div class="slides" id="slides">
+        <article><b>Step one</b><h2>Raw material, imported and tested</h2><p class="lead">We source active ingredients from approved suppliers abroad and check every batch before it enters the plant.</p></article>
+        <article><b>Step two</b><h2>Formulated in our own factory</h2><p class="lead">Syrups, sachets and tablets are made and packed on our own lines, so quality never leaves our hands.</p></article>
+        <article><b>Step three</b><h2>Approved, then on the shelf</h2><p class="lead">Every product is registered with DRAP before our marketing partner Pharmigo takes it to doctors, pharmacies and distributors.</p></article>
+      </div>
+      <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ranges">
+  <div class="wrap">
+    <div class="rhead">
+      <div><h2 class="sw">Five ranges, one standard of care</h2>
+    <p class="lead fade">Pick a range to see its products.</p></div>
+      <div class="molCard"><canvas id="mol" aria-label="A rotating 3D model of a vitamin C molecule" role="img"></canvas><p class="cap">Vitamin C, C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></p></div>
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="band hz" id="products">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 class="sw">Our products</h2><p class="lead">Syrups, sachets, tablets, capsules and drops, marketed by our partner Pharmigo.</p></div>
+      <label class="search" for="q"><span>Search products</span><input id="q" type="search" placeholder="Search by name" autocomplete="off"></label>
+    </div>
+    <div class="tabs" id="tabs" style="margin-top:26px"></div>
+    <div class="pgrid" id="grid"></div>
+    <div class="more"><button type="button" class="btn ghost" id="more">Show more products</button><span id="count"></span></div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap proc">
+    <div style="position:sticky;top:110px">
+      <h2 class="sw">From our factory to the pharmacy shelf</h2>
+      <p class="lead fade">JR Laboratories makes every product in its own plant, and our marketing partner Pharmigo takes it to market.</p>
+    </div>
+    <div class="line" id="line">
+      <div class="rail"></div><div class="fill" id="fill"></div>
+      <div class="runner" id="runner"></div>
+      <article><b>Sourcing</b><p>Raw material is imported from approved suppliers.</p></article>
+      <article><b>Manufacturing</b><p>Every product is made in our own factory, under our own quality checks.</p></article>
+      <article><b>Registration</b><p>Each product is registered with DRAP, with Form 6 and Form 7 on file.</p></article>
+      <article><b>Marketing</b><p>Our partner Pharmigo Private Limited takes products to doctors, pharmacies and distributors.</p></article>
+      <article><b>Your shelf</b><p>Consistent supply and pricing, because production stays in our own hands.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="quality" style="background:var(--mint)">
+  <div class="wrap">
+    <h2 class="sw">Every product is approved before it reaches you</h2>
+    <p class="lead fade">We hold all the legal documents needed to manufacture and sell nutraceuticals in Pakistan.</p>
+    <div class="docs" id="docs"></div>
+    <div class="stats">
+      <div><b><span class="count" data-n="120">120</span>+</b><span>products in five ranges</span></div>
+      <div><b>100%</b><span>made in our own plant</span></div>
+      <div><b><span class="count" data-n="2">2</span> forms</b><span>Form 6 and Form 7 for every product</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap split">
+    <div>
+      <h2 class="sw">Send us an enquiry</h2>
+      <p class="lead fade">Distributors, pharmacies and doctors are welcome. Write to us by email and our team will get back to you.</p>
+      <div class="cards">
+        <div class="cbox"><small>Email</small><b id="em"><a href="mailto:info@jrlaboratories.com" style="text-decoration:none">info@jrlaboratories.com</a></b></div>
+        <div class="cbox"><small>Factory and head office</small><b>F-516, SITE, Karachi</b><small><a href="https://www.facebook.com/jrlaboratory/" target="_blank" rel="noopener">JR Laboratories on Facebook →</a></small></div>
+      </div>
+    </div>
+    <form id="f">
+      <div class="two">
+        <label for="n">Your name<input id="n" required autocomplete="name"></label>
+        <label for="c">Company or pharmacy<input id="c" autocomplete="organization"></label>
+      </div>
+      <div class="two">
+        <label for="e">Email<input id="e" type="email" autocomplete="email"></label>
+        <label for="t">Phone<input id="t" type="tel" autocomplete="tel"></label>
+      </div>
+      <label for="k">I'm interested in<select id="k"><option>Distribution</option><option>Product information</option><option>Bulk order</option><option>Something else</option></select></label>
+      <label for="m">Message<textarea id="m" required></textarea></label>
+      <div class="row" style="margin-top:4px">
+        <button class="btn" type="submit" data-via="email">Send by email</button>
+      </div>
+      <p id="sent"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="logo.png" alt="JR Laboratories logo" style="width:96px;height:96px;border-radius:50%;display:block;margin-bottom:18px"><div class="big">JR Laboratories</div>
+    <div><span><b>JR Laboratories</b>, F-516, SITE, Karachi</span><span>Marketing partner: Pharmigo Private Limited</span><span>DRAP approved products</span><span><a href="mailto:info@jrlaboratories.com" style="color:#fff;text-decoration:none">info@jrlaboratories.com</a></span></div>
+  </div>
+</footer>
+
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script src="lenis.min.js"></script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* shapes */
+let gid=0;
+function realCap(a,b){const i=++gid;return `<svg viewBox="0 0 200 84" class="rc"><defs>
+<linearGradient id="ga${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a[2]}"/><stop offset=".22" stop-color="${a[0]}"/><stop offset=".42" stop-color="${a[1]}"/><stop offset=".75" stop-color="${a[0]}"/><stop offset="1" stop-color="${a[2]}"/></linearGradient>
+<linearGradient id="gb${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b[2]}"/><stop offset=".22" stop-color="${b[0]}"/><stop offset=".42" stop-color="${b[1]}"/><stop offset=".75" stop-color="${b[0]}"/><stop offset="1" stop-color="${b[2]}"/></linearGradient>
+<filter id="gs${i}" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+<path d="M104 8H42a34 34 0 0 0 0 68h62z" fill="url(#ga${i})"/>
+<path d="M98 5h60a37 37 0 0 1 0 74H98z" fill="url(#gb${i})"/>
+<path d="M98 5v74" stroke="#00000030" stroke-width="2"/>
+<rect x="20" y="20" width="76" height="7" rx="3.5" fill="#fff" opacity=".75" filter="url(#gs${i})"/>
+<rect x="106" y="17" width="70" height="8" rx="4" fill="#fff" opacity=".85" filter="url(#gs${i})"/>
+<path d="M30 66c20 4 50 4 70 2" stroke="#ffffff40" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`;}
+const NAVY=['#1f5f95','#4f94cc','#0b2f50'],PEARL=['#e3e9ee','#ffffff','#9eacb8'],CORAL=['#e8603f','#ff9a80','#9c3018'],SKY=['#2aa3da','#7fd0f3','#0f5f88'];
+const shape={
+ cap:(a,b)=>realCap(NAVY,PEARL),
+ old:(a,b)=>`<svg viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><rect x="8" y="22" width="48" height="20" rx="10" fill="${a}"/><path d="M32 22h14a10 10 0 0 1 0 20H32z" fill="${b}"/><path d="M14 27h12" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></g></svg>`,
+ tab:c=>`<svg viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="22" ry="16" fill="#00000022"/><ellipse cx="32" cy="32" rx="22" ry="16" fill="${c}"/><path d="M14 32h36" stroke="#00000022" stroke-width="2"/><path d="M20 24c6-3 14-3 20-2" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`,
+ drop:c=>`<svg viewBox="0 0 64 64"><path d="M32 6c10 16 20 26 20 38a20 20 0 0 1-40 0c0-12 10-22 20-38z" fill="${c}"/><path d="M22 42c0-5 3-9 6-12" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`,
+ leaf:c=>`<svg viewBox="0 0 64 64"><path d="M12 52C12 24 32 10 54 10c0 26-16 42-42 42z" fill="${c}"/><path d="M14 50L44 20" stroke="#fff" stroke-opacity=".5" stroke-width="3"/></svg>`
+};
+const icons={
+ Syrups:'<svg viewBox="0 0 64 64"><rect x="24" y="4" width="16" height="9" rx="2" fill="#13499b"/><path d="M26 13h12v6c7 3 10 8 10 14v23a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V33c0-6 3-11 10-14z" fill="#d8742f"/><rect x="19" y="34" width="26" height="16" rx="3" fill="#fff"/><path d="M21 22c-2 4-3 7-3 11" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" fill="none"/></svg>',
+ Sachets:'<svg viewBox="0 0 64 64"><rect x="14" y="6" width="36" height="52" rx="4" fill="#ff6b4a"/><rect x="14" y="6" width="36" height="6" fill="#c9442c"/><rect x="14" y="52" width="36" height="6" fill="#c9442c"/><rect x="20" y="22" width="24" height="18" rx="3" fill="#fff"/></svg>',
+ Tablets:'<svg viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="6" fill="#cfd9d6"/><g fill="#fff" stroke="#b6c4c0"><ellipse cx="24" cy="18" rx="7" ry="5"/><ellipse cx="40" cy="18" rx="7" ry="5"/><ellipse cx="24" cy="32" rx="7" ry="5"/><ellipse cx="40" cy="32" rx="7" ry="5"/><ellipse cx="24" cy="46" rx="7" ry="5"/><ellipse cx="40" cy="46" rx="7" ry="5"/></g></svg>',
+ Capsules:shape.cap('#13499b','#ff6b4a')
+};
+const P=[["magnesium-glycinate", "Magnesium Glycinate", "Tablets", "Mineral Supplement"], ["rayfid-de-softgel-capsule", "Rayfid-DE Softgel", "Capsules", "High Dose Vitamin D Capsule"], ["mecovk-tablet", "Mecovk Tablet", "Tablets", "Neuro Support Tablet"], ["meloset-drops", "Meloset Drops", "Drops", "Sleep Support Drops"], ["iq-enzyme-capsule", "IQ Enzyme Capsule", "Capsules", ""], ["vito-fast-multivitamins-syrup", "Vito Fast Syrup", "Syrups", "Kids Multivitamin Syrup"], ["migatin-powder", "Migatin Powder", "Sachets", ""], ["salmeg-z-tablet", "Salmeg Z Tablet", "Tablets", ""], ["hamrin-tablet", "Hamrin Tablet", "Tablets", "Brain Health Tablet"], ["migsure-pouch", "Migsure Pouch", "Sachets", "whey protien"], ["proget-sachet", "Proget Sachet", "Sachets", "probiotic"], ["fibrotic-sachet", "Fibrotic Sachet", "Sachets", "probiotic"], ["uriva-syrup", "Uriva Syrup", "Syrups", "kidney health"], ["hamasine-syrup", "Hamasine Syrup", "Syrups", "Multivitamin Syrup"], ["irosh-drops", "Irosh Drops", "Drops", "iron and folic acid formula"], ["aptigo-syrup", "Aptigo Syrup", "Syrups", "appetite syrup"], ["mig-d3-drops", "Mig D3 Drops", "Drops", "Vitamin D3 Drops"], ["irobiz-syrup", "irobiz Syrup", "Syrups", "iron syrup"], ["effergrow-jar", "Effergrow Jar", "Sachets", "alcium Effervescent Jar"], ["coliva-h-drops", "Coliva H Drops", "Drops", "Digestive Herbal Syrup"], ["craby-syrup", "Craby Syrup", "Syrups", "Urinary Tract Support Syrup"], ["carmig-syrup", "Carmig Syrup", "Syrups", "Calcium & Mineral Syrup"], ["migmal-plus-syrup", "Migmal Plus Syrup", "Syrups", "Multivitamin Syrup"], ["miglagen-sachet", "Miglagen Sachet", "Sachets", "Collagen Sachet"], ["ligen-syrup", "Ligen Syrup", "Syrups", "Brain Health Syrup"], ["jr-gripe-water", "JR Gripe water", "Syrups", ""], ["pulmed-syrup", "Pulmed Syrup", "Syrups", ""], ["sharbat-e-sadar", "Sharbat E Sadar", "Syrups", ""], ["ifol-plus-capsule", "Ifol Plus Capsule", "Capsules", ""], ["honey-kuff-syrup", "Honey kuff syrup", "Syrups", ""], ["cilrin-syrup", "Cilrin Syrup", "Syrups", ""], ["medisip-d-syrup", "Medisip-D Syrup", "Syrups", ""], ["protolax-syrup", "Protolax Syrup", "Syrups", ""], ["mibcid-syrup", "Mibcid Syrup", "Syrups", ""], ["berry-care-sachet", "Berry Care sachet", "Sachets", ""], ["closip-syrup", "Closip Syrup", "Syrups", ""], ["miglagen-tablet", "Miglagen Tablet", "Tablets", "Collagen & Bone Support Tablet"], ["liver-tonic-syp", "Liver Tonic Syp", "Syrups", ""], ["uni-d-tab-10s-chewable", "Uni D Tablet (Chewable)", "Tablets", ""], ["electingo-tablet", "Electingo Tablet", "Tablets", "Dietary Supplement"], ["biosit", "Biosit Tablet", "Tablets", "Supplement"], ["quatfol-tablet", "Quatfol Tablet", "Tablets", "Folic Acid Supplement"], ["migter-tab-20s", "Migter Tablet", "Tablets", ""], ["migarol-tab-30s", "Migarol Tablet", "Tablets", "Multivitamin Tablet"], ["forliv-tablet", "Forliv Tablet", "Tablets", "Gynae Tablet"], ["phartin-tab-childlock", "Phartin Tablet", "Tablets", "Daily Use supplement"], ["migton-sachet-10s", "Migton Sachet", "Sachets", ""], ["migzyme-tablet", "Migzyme Tablet", "Tablets", "CoQ10 Supplement"], ["d-zest-softgel-capsule-200000-i-u", "D-Zest Softgel Capsule (200000 IU)", "Capsules", "High Dose Vitamin D Capsule"], ["gluthin-tablet-30s", "Gluthin Tablet", "Tablets", ""], ["apticid-syp", "Apticid Syp", "Syrups", "antacid syrup"], ["mig-d-tablet-20s", "Mig-D Tablet", "Tablets", ""], ["miglex-syp", "Miglex Syp", "Syrups", ""], ["ligen-tablet", "Ligen Tablet", "Tablets", "Brain Health Tablet"], ["mibby-syp-120ml", "Mibby Syp", "Syrups", ""], ["gutzy-syp", "Gutzy Syrup", "Syrups", ""], ["migocal-d-sachet-10s", "Migocal-D Sachet", "Sachets", ""], ["crazit-sachet", "Crazit Sachet", "Sachets", ""], ["ziltacid-syrup", "Ziltacid Syrup", "Syrups", ""], ["vascof-syrup-120ml", "Vascof Syrup", "Syrups", ""], ["iv-go-syrup-120ml", "Iv Go Syrup", "Syrups", ""], ["faabnate-syrup-120ml-and-240ml-240ml", "Faabnate", "Syrups", ""], ["fibrotic-syrup-120ml", "Fibrotic Syrup", "Syrups", ""], ["salmeg-z", "Salmeg Z Syrup", "Syrups", ""], ["toot-siah-syrup", "Toot Siah Syrup", "Syrups", ""], ["bewell-ivyleaf-syrup", "Bewell Ivyleaf Syrup", "Syrups", ""], ["iv-drill-syrup", "Iv Drill", "Syrups", ""], ["fabrest-syrup", "Fabrest Syrup", "Syrups", ""], ["sono-c-tablet", "Sono-C Tablet", "Tablets", ""], ["reparol-tablet-30s", "Reparol Tablet", "Tablets", "horse chestnut extract"], ["orsup-d-tablet-20s", "Orsup-D-Tablet", "Tablets", ""], ["mobifit-tablet", "Mobifit Tablet", "Tablets", ""], ["inocal-tablet-30s", "Inocal Tablet", "Tablets", ""], ["faabcal-tablet-20s", "Faabcal Tablet", "Tablets", ""], ["effergrow-tablet", "Effergrow Tablet", "Tablets", "Calcium Effervescent Tablet"], ["gincomed-tablet-20s", "Gincomed Capsule", "Capsules", ""], ["cholimed-syrup-120ml", "Cholimed Syrup", "Syrups", ""], ["trifect-tablet-20s", "Trifect Tablet", "Tablets", ""], ["reviter-plus-syrup-120ml", "Reviter Syrup", "Syrups", ""], ["osimig-syrup", "Osimig Syrup", "Syrups", "Omega & Growth Syrup"], ["migmal-plus-tablet", "Migmal Plus Tablet", "Tablets", "Multivitamin Tablet"], ["lysova-syrup-120ml", "Lysova Syrup", "Syrups", ""], ["d-zest-softgel-capsule-10000iu", "D Zest Softgel Capsule (10000iu)", "Capsules", "Vitamin D3 Tablet"], ["viasil-tablet", "Viasil Tablet", "Tablets", "Male Fertility Support"], ["uriva-sachet-10s", "Uriva Sachet", "Sachets", ""], ["craby-z-sachet", "Craby Z Sachet", "Sachets", ""], ["craby-sachet", "Craby Sachet", "Sachets", "UTI Support Sachet"], ["c-med-syrup", "C Med Syrup", "Syrups", ""], ["zestfol-tablet", "Zestfol Tablet", "Tablets", "Folic Acid Supplement"], ["vitmegi-sachet", "Vitmegi Sachet", "Sachets", "Food supplement Powder"], ["vaginos-sachet", "Vaginos Sachet", "Sachets", "Vaginal Health Sachet"], ["si-qf-tablet-30s", "Si Qf Tablet", "Tablets", ""], ["si-fa-plus-tablet-30s", "Si Fa Tablet", "Tablets", ""], ["redifer-f-tablet-30s", "Redifer F Tablet", "Tablets", ""], ["prolap-3-tablet-30s", "Prolap 3 Tablet", "Tablets", ""], ["irosh-sachet-10s", "Irosh Sachet", "Sachets", ""], ["infion-sachet-10s", "Infion Sachet", "Sachets", ""], ["chirocure-sachet", "Chirocure Sachet", "Sachets", "PCOS"], ["zincon-syrup", "Zincon Syrup", "Syrups", ""], ["danmal-syrup-120ml", "Danmal Syrup", "Syrups", ""], ["akseer-e-jigar-syrup-120ml", "Akseer-E Jigar Syrup", "Syrups", ""], ["sicol-drop-15ml", "Sicol Drop", "Drops", ""], ["si-cid-syrup-120ml", "Si-cid Syrup", "Syrups", ""], ["rosel-sachet", "Rosel Sachet", "Sachets", ""], ["mylax-syrup", "Mylax Syrup", "Syrups", ""], ["ghutti-syrup", "Ghutti Syrup", "Syrups", ""], ["dirigo-syrup", "Dirigo Syrup", "Syrups", ""], ["coliva-h-syrup", "Coliva H Syrup", "Drops", "Digestive Drops"], ["coligo-drops", "Coligo Drops", "Drops", ""], ["eager-syrup", "Eager Syrup", "Syrups", ""], ["irobiz-tablet", "Irobiz Tablet", "Tablets", "iron and folic acid formula"], ["vita-rd-tablet", "Vita-RD Tablet", "Tablets", "Multivitamin & Mineral"], ["ossod-tablet-20s", "Ossod Tablet", "Tablets", ""], ["carmig-tablet", "Carmig Tablet", "Tablets", "Calcium + K2 Tablet"], ["trigo-syrup-120ml", "Trigo Syrup", "Syrups", ""], ["zincast-syp-120ml", "Zincast Syp", "Syrups", ""], ["jr-gudlax-syp-120ml", "Gudlax Syp", "Syrups", ""], ["jr-gastic-care-syp-120ml", "JR Gastic Care Syp 120ml", "Syrups", ""], ["aptifit-syp", "Aptifit Syp", "Syrups", "appetite syrup"], ["jr-ginseng-syp-120ml", "JR Ginseng Syp", "Syrups", ""], ["d-rex-syp-120ml", "D-Rex Syp", "Syrups", ""], ["ferrum-phos-iron-super-syp-120ml", "Ferrum Phos Iron Super Syp", "Syrups", ""], ["abitdol-d-sachet-10s", "Abitol D Sachet", "Sachets", ""], ["appics-syrup", "Appics Syrup", "Syrups", ""]];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const cats=[
+ {n:'Syrups',d:'Liquid supplements and tonics for children and adults'},
+ {n:'Sachets',d:'Powder blends, probiotics and collagen to mix with water'},
+ {n:'Tablets',d:'Daily supplements in blister and strip packs'},
+ {n:'Capsules',d:'Softgels and capsules, including high-dose vitamin D'},
+ {n:'Drops',d:'Measured-dose drops for infants and children'}
+];
+const firstOf=c=>P.find(p=>p[2]===c)[0];
+const docs=[
+ {n:'DRAP approval',d:'Registration with the Drug Regulatory Authority of Pakistan.'},
+ {n:'Form 6',d:'Filed for each product we manufacture.'},
+ {n:'Form 7',d:'Filed for each product we manufacture.'},
+ {n:'Manufacturing licence',d:'Licence for our own production facility.'}
+];
+const seal='<svg class="seal" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#13499b"/><circle cx="28" cy="28" r="19" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="3 3"/><path d="M18 29l7 7 13-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+$('#runner').innerHTML=realCap(NAVY,PEARL);
+$('#cats').innerHTML=cats.map(c=>`<a class="cat" href="#products" data-cat="${c.n}"><div class="ic"><img src="p/${firstOf(c.n)}.jpg" alt=""></div><h3>${c.n}</h3><small>${c.d}</small><em>${P.filter(p=>p[2]===c.n).length} products →</em></a>`).join('');
+$('#docs').innerHTML=docs.map(d=>`<div class="doc">${seal}<h3>${d.n}</h3><p>${d.d}</p><span>On file</span></div>`).join('');
+const mqItems=['Vitamin C <em>C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></em>','Zinc <em>Zn</em>','Iron <em>Fe</em>','Calcium <em>Ca</em>','Vitamin D3 <em>C<sub>27</sub>H<sub>44</sub>O</em>','Folic acid <em>C<sub>19</sub>H<sub>19</sub>N<sub>7</sub>O<sub>6</sub></em>','Magnesium <em>Mg</em>'];
+const mqHtml=mqItems.map(t=>`<span>${t}</span><span style="color:var(--coral)">·</span>`).join('');
+$('#mq').innerHTML=mqHtml;$('#mq2').innerHTML=mqHtml;
+
+/* products */
+let filter='All',shown=12;
+const tabs=$('#tabs'),grid=$('#grid'),q=$('#q');
+function drawProducts(anim){
+  tabs.innerHTML=['All',...cats.map(c=>c.n)].map(t=>`<button type="button" aria-pressed="${t===filter}">${t}</button>`).join('');
+  const term=q.value.trim().toLowerCase();
+  const list=P.filter(p=>(filter==='All'||p[2]===filter)&&(!term||(p[1]+' '+p[3]).toLowerCase().includes(term)));
+  grid.innerHTML=list.slice(0,shown).map(p=>`<div class="pc"><img src="p/${esc(p[0])}.jpg" alt="${esc(p[1])}" loading="lazy"><div><span class="tag">${p[2].slice(0,-1)}</span><b>${esc(p[1])}</b>${p[3]?`<small>${esc(p[3])}</small>`:''}</div></div>`).join('')||'<p class="empty">No products match that search.</p>';
+  $('#more').style.display=list.length>shown?'':'none';
+  $('#count').textContent=`Showing ${Math.min(shown,list.length)} of ${list.length}`;
+  if(anim&&window.gsap&&!reduce)gsap.from('#grid .pc',{y:30,opacity:0,duration:.5,stagger:.03,ease:'power3.out'});
+  if(window.ScrollTrigger)ScrollTrigger.refresh();
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){filter=b.textContent;shown=12;drawProducts(1);}});
+$('#cats').addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(a){filter=a.dataset.cat;shown=12;drawProducts(1);}});
+q.addEventListener('input',()=>{shown=12;drawProducts();});
+$('#more').addEventListener('click',()=>{shown+=12;drawProducts();});
+drawProducts();
+
+/* split headings into words */
+$$('.sw').forEach(h=>{h.innerHTML=h.textContent.split(' ').map(w=>`<span class="w"><span>${w}</span></span>`).join(' ');});
+
+/* floating pills in hero */
+const fl=$('#float');const floats=[];
+
+const go=id=>{const t=document.getElementById(id);if(!t)return;if(lenis)lenis.scrollTo(t,{offset:id==='home'?0:-80,duration:1.4});else t.scrollIntoView({behavior:reduce?'auto':'smooth'});};
+let lenis=null;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const id=a.getAttribute('href').slice(1);go(id);history.replaceState(null,'','#'+id);});
+
+/* nav highlight + hide on scroll */
+const secs=['ranges','products','process','quality','contact'];
+let lastY=0;
+function onScroll(y){
+  const h=document.documentElement.scrollHeight-innerHeight;
+  $('#bar').style.transform=`scaleX(${h>0?y/h:0})`;
+  let cur='';for(const s of secs){const el=document.getElementById(s);if(el.getBoundingClientRect().top<innerHeight*.4)cur=s;}
+  if(cur==='products')cur='ranges';
+  $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+  $('#hdr').classList.toggle('hide',y>lastY+4&&y>400);if(y<lastY-4)$('#hdr').classList.remove('hide');lastY=y;
+}
+
+let mx=0,my=0;
+{const M={"a":[["O",-3.24,1.12,0.49],["C",-2.07,0.38,0.84],["C",-1.21,0.17,-0.4],["O",-2.05,-0.44,-1.41],["C",0.02,-0.73,-0.16],["O",0.72,-0.86,-1.43],["C",1.99,-0.4,-1.29],["O",2.84,-0.34,-2.16],["C",2.21,0.02,0.1],["O",3.37,0.5,0.61],["C",1.06,-0.17,0.74],["O",0.84,0.05,2.07],["H",-3.56,0.7,-0.34],["H",-2.4,-0.58,1.26],["H",-1.54,0.94,1.62],["H",-0.91,1.14,-0.82],["H",-1.48,-0.64,-2.17],["H",-0.28,-1.73,0.14],["H",4.01,0.51,-0.13],["H",1.68,0.38,2.45]],"b":[[0,1,1],[1,2,1],[2,3,1],[2,4,1],[4,5,1],[5,6,1],[6,7,2],[6,8,1],[8,9,1],[8,10,2],[10,11,1],[10,4,1],[0,12,1],[1,13,1],[1,14,1],[2,15,1],[3,16,1],[4,17,1],[9,18,1],[11,19,1]]};
+ const col={C:['#5d6975','#1b2228',.72],O:['#ff6a5c','#9e2016',.68],H:['#ffffff','#8d9cab',.42]};
+ const cv=$('#mol'),ctx=cv.getContext('2d');let W=0,H=0,ay=0,ax=.3;
+ const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);};
+ const molRO=new ResizeObserver(()=>{size();draw();});molRO.observe(cv);
+ function draw(){
+  if(!W)return;ctx.clearRect(0,0,W,H);
+  const s=Math.min(W,H)/9.5,cy=Math.cos(ay+mx),sy=Math.sin(ay+mx),cx=Math.cos(ax+my*.6),sx=Math.sin(ax+my*.6);
+  const P=M.a.map(([e,x,y,z])=>{let X=x*cy+z*sy,Z=-x*sy+z*cy;let Y=y*cx-Z*sx;Z=y*sx+Z*cx;const f=10/(10+Z);return{e,x:W/2+X*s*f,y:H/2-10+Y*s*f,z:Z,f};});
+  ctx.lineCap='round';
+  for(const [i,j,o] of M.b){const a=P[i],b=P[j],dz=(a.z+b.z)/2,al=.35+.5*(1-(dz+4)/8);
+   ctx.strokeStyle=`rgba(210,225,240,${Math.max(.2,Math.min(.9,al))})`;ctx.lineWidth=.16*s*(a.f+b.f)/2;
+   if(o===2){const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,ox=-dy/l*.13*s,oy=dx/l*.13*s;
+    for(const k of[-1,1]){ctx.beginPath();ctx.moveTo(a.x+ox*k,a.y+oy*k);ctx.lineTo(b.x+ox*k,b.y+oy*k);ctx.stroke();}}
+   else{ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
+  [...P].sort((a,b)=>b.z-a.z).forEach(p=>{const [c0,c1,r0]=col[p.e],r=r0*s*p.f;
+   const g=ctx.createRadialGradient(p.x-r*.35,p.y-r*.4,r*.08,p.x,p.y,r);g.addColorStop(0,'#ffffff');g.addColorStop(.28,c0);g.addColorStop(1,c1);
+   ctx.globalAlpha=Math.max(.45,Math.min(1,.75-p.z*.08));ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;});
+ }
+ size();draw();
+ if(!reduce){const tick=()=>{ay+=.005;ax=.3+Math.sin(ay*.7)*.25;draw();requestAnimationFrame(tick);};requestAnimationFrame(tick);}
+}
+if(window.gsap&&window.ScrollTrigger&&!reduce){
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis){
+    lenis=new Lenis({lerp:.09,smoothWheel:true});
+    lenis.on('scroll',e=>{ScrollTrigger.update();onScroll(e.scroll);});
+    gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  }else addEventListener('scroll',()=>onScroll(scrollY),{passive:true});
+
+  /* hero intro */
+  gsap.from('#home .sw .w>span',{yPercent:110,duration:1,stagger:.06,ease:'power4.out',delay:.15});
+  gsap.from('#home .fade, #home .pill, #home .heroLogo',{y:24,opacity:0,duration:.9,stagger:.12,delay:.5,ease:'power3.out'});
+  gsap.from('.heroPhoto',{clipPath:'inset(12% 12% 12% 12% round 30px)',opacity:0,duration:1.6,ease:'expo.out',delay:.2});
+  gsap.from('.molCard',{scale:.8,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'#ranges',start:'top 80%'}});
+  gsap.fromTo('.heroPhoto img',{yPercent:-8},{yPercent:0,ease:'none',scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:true}});
+  gsap.from('.pbar .wrap>*',{y:20,opacity:0,duration:.8,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'.pbar',start:'top 95%'}});
+  floats.forEach((f,i)=>{
+    gsap.to(f.el,{y:'+='+(14+i%5*6),x:'+='+(i%2?10:-10),rotate:'+='+((i%2?1:-1)*(8+i*2)),duration:5+i%5,yoyo:true,repeat:-1,ease:'sine.inOut',delay:-i});
+    gsap.to(f.el,{yPercent:-200*f.d,ease:'none',scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:true}});
+  });
+  addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+    gsap.to('#heroArt',{x:x*8,y:y*8,duration:1.4,ease:'power2.out'});mx=x;my=y;});
+  gsap.to('#heroArt',{yPercent:12,ease:'none',scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:true}});
+
+  /* section headings and fades */
+  $$('section:not(#home) .sw').forEach(h=>gsap.from(h.querySelectorAll('.w>span'),{yPercent:110,duration:.9,stagger:.04,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 85%'}}));
+  $$('section:not(#home) .fade').forEach(p=>gsap.from(p,{y:24,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:p,start:'top 90%'}}));
+  gsap.from('.cat',{y:60,opacity:0,rotateX:-20,duration:.9,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'#cats',start:'top 85%'}});
+  gsap.from('.doc',{y:50,opacity:0,duration:.8,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'#docs',start:'top 85%'}});
+  gsap.from('.stats>div',{y:50,opacity:0,duration:.8,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.stats',start:'top 90%'}});
+
+  /* capsule story */
+  const grains=$('#grains');
+  
+  for(let i=0;i<34;i++)grains.insertAdjacentHTML('beforeend',`<circle cx="200" cy="200" r="${3+i%4}" fill="url(#gr)" opacity="0"/>`);
+  const tl0=0;const tl=gsap.timeline({scrollTrigger:{trigger:'#story',start:'top top',end:'bottom bottom',scrub:1,
+    onUpdate:s=>{const i=Math.min(2,Math.floor(s.progress*3));$$('#slides article').forEach((a,j)=>gsap.to(a,{opacity:j===i?1:0,y:j===i?0:(j<i?-30:30),duration:.5,overwrite:true}));$$('#dots i').forEach((d,j)=>d.classList.toggle('on',j===i));}}});
+  tl.to('#capSvg',{rotate:180,duration:1,ease:'none',transformOrigin:'50% 50%'},0)
+    .to('#capL',{x:-70,rotate:-25,svgOrigin:'160 200',duration:1},1)
+    .to('#capR',{x:70,rotate:25,svgOrigin:'240 200',duration:1},1);
+  [...grains.children].forEach((g,i)=>{const a=i/34*Math.PI*2,r=60+(i*17)%110;
+    tl.to(g,{attr:{cx:200+Math.cos(a)*r,cy:200+Math.sin(a)*r*.8},opacity:1,duration:1,ease:'power2.out'},1.2+(i%6)*.05);});
+  tl.to('#capSvg',{scale:.9,duration:.6},2.4);
+
+  /* process runner */
+  gsap.to('#fill',{height:'calc(100% - 20px)',ease:'none',scrollTrigger:{trigger:'#line',start:'top 60%',end:'bottom 60%',scrub:true}});
+  gsap.to('#runner',{y:()=>$('#line').offsetHeight-60,ease:'none',scrollTrigger:{trigger:'#line',start:'top 60%',end:'bottom 60%',scrub:true,invalidateOnRefresh:true}});
+  $$('#line article').forEach(a=>gsap.from(a,{x:40,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:a,start:'top 80%'}}));
+
+  /* counters */
+  $$('.count').forEach(c=>{const o={v:0};gsap.to(o,{v:+c.dataset.n,duration:1.4,ease:'power2.out',scrollTrigger:{trigger:c,start:'top 90%'},onUpdate:()=>c.textContent=Math.round(o.v)});});
+
+  /* footer word */
+  gsap.from('footer .big',{xPercent:-20,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+
+  addEventListener('load',()=>ScrollTrigger.refresh());
+}else{
+  $('#story').style.height='auto';$('#story .pin').style.position='static';$('#story .pin').style.height='auto';
+  $$('#slides article').forEach(a=>{a.style.position='static';a.style.opacity=1;a.style.marginBottom='28px'});
+  $('#dots').style.display='none';
+  addEventListener('scroll',()=>onScroll(scrollY),{passive:true});
+}
+if(location.hash.length>1)setTimeout(()=>go(location.hash.slice(1)),300);
+
+/* enquiry */
+const f=$('#f'),sent=$('#sent');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const body=`Name: ${v('n')}\nCompany: ${v('c')}\nEmail: ${v('e')}\nPhone: ${v('t')}\nInterest: ${v('k')}\n\n${v('m')}`;
+  const em='info@jrlaboratories.com';
+  const url=`mailto:${em}?subject=${encodeURIComponent('Enquiry: '+v('k'))}&body=${encodeURIComponent(body)}`;
+  sent.style.display='block';sent.innerHTML='';
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';
+  a.textContent='Open your email app to send your message';
+  sent.append('Your message is ready. ',a,'. ',`If nothing opens, write to ${em}.`);
+  a.click();
+});
+}
+</script>
+</body>
+</html>

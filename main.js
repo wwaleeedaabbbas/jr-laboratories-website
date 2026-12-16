@@ -188,7 +188,7 @@ f.addEventListener('submit',e=>{
   const via=(e.submitter&&e.submitter.dataset.via)||'email';
   const v=id=>document.getElementById(id).value.trim();
   const body=`Name: ${v('n')}\nCompany: ${v('c')}\nEmail: ${v('e')}\nPhone: ${v('t')}\nInterest: ${v('k')}\n\n${v('m')}`;
-  const em='info@jrlaboratories.com',ph='923002011522';
+  const em='info@jr-laboratories.com',ph='923002011522';
   const url=via==='wa'?`https://wa.me/${ph}?text=${encodeURIComponent(body)}`:`mailto:${em}?subject=${encodeURIComponent('Enquiry: '+v('k'))}&body=${encodeURIComponent(body)}`;
   sent.style.display='block';sent.innerHTML='';
   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';

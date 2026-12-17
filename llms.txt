@@ -1,6 +1,6 @@
 # JR Laboratories
 
-> JR Laboratories is a DRAP-approved nutraceutical manufacturer at F-516, SITE, Karachi, Pakistan (E.No. 00901). It makes syrups, tablets, sachets, capsules and drops in its own plant, imports its raw materials, and also manufactures for third-party brands. Its marketing partner is Pharmigo Private Limited.
+> JR Laboratories is a DRAP-approved nutraceutical manufacturer at F-516, SITE, Karachi, Pakistan (E.No. 00901). It makes syrups, tablets, sachets and drops in its own plant, imports its raw materials, and also manufactures for third-party brands. Its marketing partner is Pharmigo Private Limited.
 
 ## Contact
 
@@ -13,7 +13,7 @@
 ## Compliance
 
 - Products are approved by DRAP (Drug Regulatory Authority of Pakistan).
-- Form 6 and Form 7 are held for every product.
+- Form 7 is held for every product.
 
 ## Who we work with
 
@@ -138,15 +138,6 @@ Distributors, pharmacies and doctors can send an enquiry by email or WhatsApp fo
 - Chirocure Sachet: PCOS
 - Rosel Sachet
 - Abitol D Sachet
-
-## Capsules (6)
-
-- Rayfid-DE Softgel: High Dose Vitamin D Capsule
-- IQ Enzyme Capsule
-- Ifol Plus Capsule
-- D-Zest Softgel Capsule (200000 IU): High Dose Vitamin D Capsule
-- Gincomed Capsule
-- D Zest Softgel Capsule (10000iu): Vitamin D3 Tablet
 
 ## Drops (7)
 

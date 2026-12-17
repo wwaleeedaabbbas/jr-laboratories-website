@@ -61,7 +61,7 @@ nav a{flex:none;text-decoration:none;padding:0 14px;border-radius:999px;font-wei
 nav a.on{background:var(--mint);color:var(--ink)}
 header .btn{min-height:44px;flex:none}
 @media(max-width:860px){header .btn{display:none}}
-@media(max-width:600px){.logo span{display:none}nav a{padding:0 10px;font-size:14px}}
+@media(max-width:600px){.logo{font-size:15px}.logo img{width:40px;height:40px}nav a{padding:0 12px;font-size:14px}nav a[href="#process"],nav a[href="#quality"]{display:none}}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--coral);color:#fff;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer;position:relative;overflow:hidden;transition:transform .3s}
@@ -161,6 +161,7 @@ header .btn{min-height:44px;flex:none}
 .pc b{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:16px;line-height:1.25}
 .pc small{color:#4b5d6b;font-size:13px}
 .pc .tag{background:#e6f3fb;color:#13499b}
+@media(max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pc div{padding:10px 12px 12px}.pc b{font-size:14px}.pc img{padding:6px}}
 .more{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
 .more .btn{color:#fff}
 .more span{color:#b5d3ea;font-size:14px}
@@ -237,8 +238,19 @@ textarea{min-height:120px;resize:vertical}
 @media(max-width:760px){.fac{grid-template-columns:minmax(0,1fr)}.facimg{max-height:460px}}
 footer{background:var(--deep);color:#cfe3f2;padding-block:50px;font-size:14px;overflow:hidden}
 footer .big::before{content:"JR Laboratories"}
-footer .big{font-size:clamp(48px,11vw,150px);font-weight:800;color:#ffffff14;line-height:1;letter-spacing:-.04em;white-space:nowrap}
-footer .wrap>div{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
+footer .big{margin-top:24px;font-size:clamp(48px,11vw,150px);font-weight:800;color:#ffffff14;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.fbrand{display:flex;align-items:center;gap:16px}
+.fbrand img{width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 2px #ffffff40;display:block;flex:none}
+.fbrand b{display:block;font-size:20px;color:#fff;font-family:'Plus Jakarta Sans',Inter,sans-serif}
+.fbrand small{color:#cfe3f2;font-size:14px}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin-top:24px;padding-top:24px;border-top:1px solid #ffffff26}
+.fgrid div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fgrid small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9fc3e2}
+.fgrid span,.fgrid a{color:#fff;font-size:15px;text-decoration:none;overflow-wrap:anywhere}
+.fgrid a:hover{text-decoration:underline}
+.fnote{margin:28px 0 0;font-size:13px;color:#9fc3e2}
+@media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.fgrid{grid-template-columns:1fr}}
 footer b{color:#fff}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -404,8 +416,15 @@ footer b{color:#fff}
 
 <footer>
   <div class="wrap">
-    <img src="logo-192.webp" width="96" height="96" loading="lazy" alt="JR Laboratories logo" style="width:96px;height:96px;border-radius:50%;display:block;margin-bottom:18px"><div class="big" aria-hidden="true"></div>
-    <div><span><b>JR Laboratories</b>, F-516, SITE, Karachi</span><span>Marketing partner: Pharmigo Private Limited</span><span>DRAP approved products</span><span><a href="mailto:info@jr-laboratories.com" style="color:#fff;text-decoration:none">info@jr-laboratories.com</a></span><span><a href="tel:+923002011522" style="color:#fff;text-decoration:none">0300 2011522</a></span></div>
+    <div class="fbrand"><img src="logo-192.webp" width="72" height="72" loading="lazy" alt="JR Laboratories logo"><div><b>JR Laboratories</b><small>DRAP approved nutraceutical manufacturer</small></div></div>
+    <div class="big" aria-hidden="true"></div>
+    <div class="fgrid">
+      <div><small>Address</small><span>F-516, SITE, Karachi, Pakistan</span></div>
+      <div><small>Email</small><a href="mailto:info@jr-laboratories.com">info@jr-laboratories.com</a></div>
+      <div><small>Phone and WhatsApp</small><a href="tel:+923002011522">0300 2011522</a></div>
+      <div><small>Marketing partner</small><span>Pharmigo Private Limited</span></div>
+    </div>
+    <p class="fnote">© 2026 JR Laboratories. All products are DRAP approved.</p>
   </div>
 </footer>
 

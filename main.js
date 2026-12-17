@@ -44,7 +44,7 @@ const docs=[
 const seal='<svg class="seal" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#13499b"/><circle cx="28" cy="28" r="19" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="3 3"/><path d="M18 29l7 7 13-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 $('#runner').innerHTML=realCap(NAVY,PEARL);
-$('#cats').innerHTML=cats.map(c=>`<a class="cat" href="#products" data-cat="${c.n}"><div class="ic"><img src="p/${firstOf(c.n)}.webp" alt="" loading="lazy" decoding="async"></div><h3>${c.n}</h3><small>${c.d}</small><em>${P.filter(p=>p[2]===c.n).length} products →</em></a>`).join('');
+$('#cats').innerHTML=cats.map(c=>`<a class="cat" href="#products" data-cat="${c.n}"><div class="ic"><img src="p/${firstOf(c.n)}-400.webp" srcset="p/${firstOf(c.n)}-400.webp 400w, p/${firstOf(c.n)}.webp 800w" sizes="(max-width:600px) 90vw, 280px" alt="" loading="lazy" decoding="async"></div><h3>${c.n}</h3><small>${c.d}</small><em>${P.filter(p=>p[2]===c.n).length} products →</em></a>`).join('');
 $('#docs').innerHTML=docs.map(d=>`<div class="doc">${seal}<h3>${d.n}</h3><p>${d.d}</p><span>On file</span></div>`).join('');
 const mqItems=['Vitamin C <em>C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></em>','Zinc <em>Zn</em>','Iron <em>Fe</em>','Calcium <em>Ca</em>','Vitamin D3 <em>C<sub>27</sub>H<sub>44</sub>O</em>','Folic acid <em>C<sub>19</sub>H<sub>19</sub>N<sub>7</sub>O<sub>6</sub></em>','Magnesium <em>Mg</em>'];
 const mqHtml=mqItems.map(t=>`<span>${t}</span><span style="color:var(--coral)">·</span>`).join('');
@@ -57,7 +57,7 @@ function drawProducts(anim){
   tabs.innerHTML=['All',...cats.map(c=>c.n)].map(t=>`<button type="button" aria-pressed="${t===filter}">${t}</button>`).join('');
   const term=q.value.trim().toLowerCase();
   const list=P.filter(p=>(filter==='All'||p[2]===filter)&&(!term||(p[1]+' '+p[3]).toLowerCase().includes(term)));
-  grid.innerHTML=list.slice(0,shown).map(p=>`<div class="pc"><img src="p/${esc(p[0])}.webp" alt="${esc(p[1])}" loading="lazy" decoding="async"><div><span class="tag">${p[2].slice(0,-1)}</span><b>${esc(p[1])}</b>${p[3]?`<small>${esc(p[3])}</small>`:''}</div></div>`).join('')||'<p class="empty">No products match that search.</p>';
+  grid.innerHTML=list.slice(0,shown).map(p=>`<div class="pc"><img src="p/${esc(p[0])}-400.webp" srcset="p/${esc(p[0])}-400.webp 400w, p/${esc(p[0])}.webp 800w" sizes="(max-width:600px) 46vw, 300px" alt="${esc(p[1])}" loading="lazy" decoding="async"><div><span class="tag">${p[2].slice(0,-1)}</span><b>${esc(p[1])}</b>${p[3]?`<small>${esc(p[3])}</small>`:''}</div></div>`).join('')||'<p class="empty">No products match that search.</p>';
   $('#more').style.display=list.length>shown?'':'none';
   $('#count').textContent=`Showing ${Math.min(shown,list.length)} of ${list.length}`;
   if(anim&&window.gsap&&!reduce)gsap.from('#grid .pc',{y:30,opacity:0,duration:.5,stagger:.03,ease:'power3.out'});

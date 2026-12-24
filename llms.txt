@@ -1,6 +1,6 @@
 # JR Laboratories
 
-> JR Laboratories is a DRAP-approved nutraceutical manufacturer at F-516, SITE, Karachi, Pakistan (E.No. 00901). It makes syrups, tablets, sachets and drops in its own plant, imports its raw materials, and also manufactures for third-party brands. Its marketing partner is Pharmigo Private Limited.
+> JR Laboratories is a DRAP-enlisted nutraceutical manufacturer at F-516, SITE, Karachi, Pakistan (E.No. 00901). It makes syrups, tablets, sachets and drops in its own plant, imports its raw materials, and also manufactures for third-party brands. Its marketing partner is Pharmigo Private Limited.
 
 ## Contact
 
@@ -12,14 +12,14 @@
 
 ## Compliance
 
-- Products are approved by DRAP (Drug Regulatory Authority of Pakistan).
+- Products are enlisted with DRAP (Drug Regulatory Authority of Pakistan).
 - Form 7 is held for every product.
 
 ## Who we work with
 
 Distributors, pharmacies and doctors can send an enquiry by email or WhatsApp for distribution, product information or bulk orders.
 
-## Syrups (39)
+## Syrups (40)
 
 - Vito Fast Syrup: Kids Multivitamin Syrup
 - Uriva Syrup: kidney health
@@ -60,6 +60,7 @@ Distributors, pharmacies and doctors can send an enquiry by email or WhatsApp fo
 - D-Rex Syp
 - Ferrum Phos Iron Super Syp
 - Appics Syrup
+- Coliva H Syrup: Digestive Herbal Syrup
 
 ## Tablets (21)
 
@@ -102,9 +103,8 @@ Distributors, pharmacies and doctors can send an enquiry by email or WhatsApp fo
 - Chirocure Sachet: PCOS
 - Abitol D Sachet
 
-## Drops (4)
+## Drops (3)
 
 - Irosh Drops: iron and folic acid formula
 - Mig D3 Drops: Vitamin D3 Drops
-- Coliva H Drops: Digestive Herbal Syrup
-- Coliva H Syrup: Digestive Drops
+- Coliva H Drops: Digestive Drops

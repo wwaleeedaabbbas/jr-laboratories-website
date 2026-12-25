@@ -51,13 +51,14 @@ const mqHtml=mqItems.map(t=>`<span>${t}</span><span style="color:var(--coral)">Â
 $('#mq').innerHTML=mqHtml;$('#mq2').innerHTML=mqHtml;
 
 /* products */
-let filter='All',shown=12;
+let filter='All',shown=12,view=[];
 const tabs=$('#tabs'),grid=$('#grid'),q=$('#q');
 function drawProducts(anim){
   tabs.innerHTML=['All',...cats.map(c=>c.n)].map(t=>`<button type="button" aria-pressed="${t===filter}">${t}</button>`).join('');
   const term=q.value.trim().toLowerCase();
   const list=P.filter(p=>(filter==='All'||p[2]===filter)&&(!term||(p[1]+' '+p[3]).toLowerCase().includes(term)));
-  grid.innerHTML=list.slice(0,shown).map(p=>`<div class="pc"><img src="p/${esc(p[0])}-400.webp" srcset="p/${esc(p[0])}-400.webp 400w, p/${esc(p[0])}.webp 800w" sizes="(max-width:600px) 46vw, 300px" alt="${esc(p[1])}" loading="lazy" decoding="async"><div><span class="tag">${p[2].slice(0,-1)}</span><b>${esc(p[1])}</b>${p[3]?`<small>${esc(p[3])}</small>`:''}</div></div>`).join('')||'<p class="empty">No products match that search.</p>';
+  view=list;
+  grid.innerHTML=list.slice(0,shown).map((p,i)=>`<div class="pc" data-i="${i}" role="button" tabindex="0" aria-label="View ${esc(p[1])} picture"><img src="p/${esc(p[0])}-400.webp" srcset="p/${esc(p[0])}-400.webp 400w, p/${esc(p[0])}.webp 800w" sizes="(max-width:600px) 46vw, 300px" alt="${esc(p[1])}" loading="lazy" decoding="async"><div><span class="tag">${p[2].slice(0,-1)}</span><b>${esc(p[1])}</b>${p[3]?`<small>${esc(p[3])}</small>`:''}</div></div>`).join('')||'<p class="empty">No products match that search.</p>';
   $('#more').style.display=list.length>shown?'':'none';
   $('#count').textContent=`Showing ${Math.min(shown,list.length)} of ${list.length}`;
   if(anim&&window.gsap&&!reduce)gsap.from('#grid .pc',{y:30,opacity:0,duration:.5,stagger:.03,ease:'power3.out'});
@@ -68,6 +69,26 @@ $('#cats').addEventListener('click',e=>{const a=e.target.closest('[data-cat]');i
 q.addEventListener('input',()=>{shown=12;drawProducts();});
 $('#more').addEventListener('click',()=>{shown+=12;drawProducts();});
 drawProducts();
+
+/* product picture viewer: click a card to open it, click the picture to zoom */
+(()=>{
+  const pv=$('#pv'),stage=$('#pvStage'),img=$('#pvImg');
+  if(!pv||!pv.showModal)return;
+  let at=0,sx=0,sy=0,dragged=false;
+  const aim=e=>{const r=stage.getBoundingClientRect(),c=v=>Math.max(0,Math.min(100,v));img.style.transformOrigin=c((e.clientX-r.left)/r.width*100)+'% '+c((e.clientY-r.top)/r.height*100)+'%';};
+  const zoom=on=>{stage.classList.toggle('on',on);$('#pvHint').textContent=on?'Move over the picture to look around':'Click the picture to zoom in';};
+  const show=i=>{at=(i+view.length)%view.length;const p=view[at];zoom(false);img.src='p/'+p[0]+'.webp';img.alt=p[1];$('#pvName').textContent=p[1];$('#pvDesc').textContent=p[3]||p[2].slice(0,-1);$('#pvPrev').style.visibility=$('#pvNext').style.visibility=view.length>1?'':'hidden';};
+  const open=c=>{show(+c.dataset.i);document.documentElement.style.overflow='hidden';pv.showModal();};
+  grid.addEventListener('click',e=>{const c=e.target.closest('.pc[data-i]');if(c)open(c);});
+  grid.addEventListener('keydown',e=>{const c=e.target.closest('.pc[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(c);}});
+  stage.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;dragged=false;});
+  stage.addEventListener('pointermove',e=>{if(e.buttons&&Math.hypot(e.clientX-sx,e.clientY-sy)>8)dragged=true;if(stage.classList.contains('on'))aim(e);});
+  stage.addEventListener('click',e=>{if(dragged)return;const on=!stage.classList.contains('on');if(on)aim(e);zoom(on);});
+  $('#pvPrev').onclick=()=>show(at-1);$('#pvNext').onclick=()=>show(at+1);$('#pvX').onclick=()=>pv.close();
+  pv.addEventListener('click',e=>{if(e.target===pv)pv.close();});
+  pv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1);});
+  pv.addEventListener('close',()=>{document.documentElement.style.overflow='';zoom(false);});
+})();
 
 /* split headings into words */
 $$('.sw').forEach(h=>{h.innerHTML=h.textContent.split(' ').map(w=>`<span class="w"><span>${w}</span></span>`).join(' ');});

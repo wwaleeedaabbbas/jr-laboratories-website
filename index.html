@@ -326,18 +326,30 @@ footer b{color:#fff}
 
 <div class="marq" aria-hidden="true"><div id="mq"></div><div id="mq2"></div></div>
 
-<section class="band qday" id="quaid-day" aria-labelledby="qdayT">
-  <div class="wrap">
-    <img src="quaid-day-2026-1080.webp" srcset="quaid-day-2026-700.webp 700w, quaid-day-2026-1080.webp 1080w" sizes="(max-width:820px) 90vw, 480px" width="1080" height="1350" loading="lazy" decoding="async" alt="Green and white greeting from JR Laboratories: 150 years since his birth, Happy Quaid-e-Azam Day. Unity, Faith, Discipline.">
-    <div>
-      <h2 id="qdayT">Happy Quaid-e-Azam Day from all of us at JR Laboratories</h2>
-      <p class="lead">Today marks 150 years since the birth of Quaid-e-Azam Muhammad Ali Jinnah, born in Karachi on 25 December 1876.</p>
-      <p class="lead">He asked the nation for unity, faith and discipline. In our plant in Karachi, we try to bring that same discipline to every batch we make.</p>
-      <p class="lead">We celebrate this day with pride, and with gratitude to everyone who works to build Pakistan.</p>
-      <p class="lead"><strong>Pakistan Zindabad!</strong></p>
-    </div>
-  </div>
-</section>
+<div id="greet"></div>
+<script>
+/* Greetings: [picture, first day, last day, heading, text]. Each shows by itself on its dates, Pakistan time.
+   Ramadan and Eid start on the latest expected day, because the moon decides the exact date. */
+(function(){
+var G=[
+  ["new-year", "2027-01-01", "2027-01-03", "Happy New Year", "Happy New Year from all of us at JR Laboratories. Thank you to our customers, partners and team. We wish you good health and success in 2027."],
+  ["world-cancer-day", "2027-02-04", "2027-02-04", "World Cancer Day", "Finding cancer early gives treatment a better chance. If you notice a change in your body that does not go away, please see a doctor. Today we stand with every patient and family."],
+  ["ramadan", "2027-02-09", "2027-02-15", "Ramadan Mubarak", "Ramadan Mubarak from JR Laboratories. May this month bring peace, health and blessings to your home. If you take regular medicine, ask your doctor about timings before you fast."],
+  ["womens-day", "2027-03-08", "2027-03-08", "International Women's Day", "To the women in our team, in healthcare and in every home: thank you for all you do. Happy International Women's Day from JR Laboratories."],
+  ["eid-ul-fitr", "2027-03-11", "2027-03-13", "Eid Mubarak", "Eid Mubarak from the JR Laboratories family to yours. May Allah accept your fasts and prayers, and bless you with joy and good health."],
+  ["world-kidney-day", "2027-03-11", "2027-03-11", "World Kidney Day", "Kidney disease often shows no early signs. If you have diabetes or high blood pressure, ask your doctor about a simple blood and urine test."],
+  ["pakistan-day", "2027-03-23", "2027-03-23", "Happy Pakistan Day", "Happy Pakistan Day. We are proud to manufacture in Karachi, for Pakistan. Pakistan Zindabad!"],
+  ["world-tb-day", "2027-03-24", "2027-03-24", "World TB Day", "TB can be treated and cured. If you have had a cough for more than two weeks, get tested, and always complete the full treatment."],
+  ["world-health-day", "2027-04-07", "2027-04-07", "World Health Day", "Good health starts with daily habits: eat well, stay active, sleep enough and get regular check-ups. JR Laboratories wishes you a healthy life."],
+  ["labour-day", "2027-05-01", "2027-05-01", "Happy Labour Day", "Every batch we make starts with the hands of our team. Thank you to our workers, and to every worker in Pakistan. Happy Labour Day."]
+];
+var p=/[?&]greet=(\d{4}-\d\d-\d\d)/.exec(location.search),d;
+try{d=p?p[1]:new Date(Date.now()+18e6).toISOString().slice(0,10)}catch(e){return}
+document.getElementById('greet').innerHTML=G.filter(function(g){return d>=g[1]&&d<=g[2]}).map(function(g){
+var u='g/'+g[0];
+return '<section class="band qday" aria-label="'+g[3]+'"><div class="wrap"><img src="'+u+'-1080.webp" srcset="'+u+'-700.webp 700w, '+u+'-1080.webp 1080w" sizes="(max-width:820px) 90vw, 480px" width="1080" height="1350" loading="lazy" decoding="async" alt="'+g[3]+' greeting from JR Laboratories"><div><h2>'+g[3]+'</h2><p class="lead">'+g[4]+'</p></div></div></section>'}).join('');
+})();
+</script>
 
 <section class="story" id="story">
   <div class="pin">

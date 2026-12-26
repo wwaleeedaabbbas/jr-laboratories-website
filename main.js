@@ -44,7 +44,7 @@ const docs=[
 const seal='<svg class="seal" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#13499b"/><circle cx="28" cy="28" r="19" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="3 3"/><path d="M18 29l7 7 13-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 $('#runner').innerHTML=realCap(NAVY,PEARL);
-$('#cats').innerHTML=cats.map(c=>`<a class="cat" href="#products" data-cat="${c.n}"><div class="ic"><img src="p/${firstOf(c.n)}-400.webp" srcset="p/${firstOf(c.n)}-400.webp 400w, p/${firstOf(c.n)}.webp 800w" sizes="(max-width:600px) 90vw, 280px" alt="" loading="lazy" decoding="async"></div><h3>${c.n}</h3><small>${c.d}</small><em>${P.filter(p=>p[2]===c.n).length} products →</em></a>`).join('');
+$('#cats').innerHTML=cats.map(c=>`<a class="cat" href="#products" data-cat="${c.n}"><div class="ic"><img src="p/${firstOf(c.n)}-400.webp?v=2" srcset="p/${firstOf(c.n)}-400.webp?v=2 400w, p/${firstOf(c.n)}.webp?v=2 800w" sizes="(max-width:600px) 90vw, 280px" alt="" loading="lazy" decoding="async"></div><h3>${c.n}</h3><small>${c.d}</small><em>${P.filter(p=>p[2]===c.n).length} products →</em></a>`).join('');
 $('#docs').innerHTML=docs.map(d=>`<div class="doc">${seal}<h3>${d.n}</h3><p>${d.d}</p><span>On file</span></div>`).join('');
 const mqItems=['Vitamin C <em>C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></em>','Zinc <em>Zn</em>','Iron <em>Fe</em>','Calcium <em>Ca</em>','Vitamin D3 <em>C<sub>27</sub>H<sub>44</sub>O</em>','Folic acid <em>C<sub>19</sub>H<sub>19</sub>N<sub>7</sub>O<sub>6</sub></em>','Magnesium <em>Mg</em>'];
 const mqHtml=mqItems.map(t=>`<span>${t}</span><span style="color:var(--coral)">·</span>`).join('');
@@ -58,7 +58,7 @@ function drawProducts(anim){
   const term=q.value.trim().toLowerCase();
   const list=P.filter(p=>(filter==='All'||p[2]===filter)&&(!term||(p[1]+' '+p[3]).toLowerCase().includes(term)));
   view=list;
-  grid.innerHTML=list.slice(0,shown).map((p,i)=>`<div class="pc" data-i="${i}" role="button" tabindex="0" aria-label="View ${esc(p[1])} picture"><img src="p/${esc(p[0])}-400.webp" srcset="p/${esc(p[0])}-400.webp 400w, p/${esc(p[0])}.webp 800w" sizes="(max-width:600px) 46vw, 300px" alt="${esc(p[1])}" loading="lazy" decoding="async"><div><span class="tag">${p[2].slice(0,-1)}</span><b>${esc(p[1])}</b>${p[3]?`<small>${esc(p[3])}</small>`:''}</div></div>`).join('')||'<p class="empty">No products match that search.</p>';
+  grid.innerHTML=list.slice(0,shown).map((p,i)=>`<div class="pc" data-i="${i}" role="button" tabindex="0" aria-label="View ${esc(p[1])} picture"><img src="p/${esc(p[0])}-400.webp?v=2" srcset="p/${esc(p[0])}-400.webp?v=2 400w, p/${esc(p[0])}.webp?v=2 800w" sizes="(max-width:600px) 46vw, 300px" alt="${esc(p[1])}" loading="lazy" decoding="async"><div><span class="tag">${p[2].slice(0,-1)}</span><b>${esc(p[1])}</b>${p[3]?`<small>${esc(p[3])}</small>`:''}</div></div>`).join('')||'<p class="empty">No products match that search.</p>';
   $('#more').style.display=list.length>shown?'':'none';
   $('#count').textContent=`Showing ${Math.min(shown,list.length)} of ${list.length}`;
   if(anim&&window.gsap&&!reduce)gsap.from('#grid .pc',{y:30,opacity:0,duration:.5,stagger:.03,ease:'power3.out'});
@@ -77,7 +77,7 @@ drawProducts();
   let at=0,sx=0,sy=0,dragged=false;
   const aim=e=>{const r=stage.getBoundingClientRect(),c=v=>Math.max(0,Math.min(100,v));img.style.transformOrigin=c((e.clientX-r.left)/r.width*100)+'% '+c((e.clientY-r.top)/r.height*100)+'%';};
   const zoom=on=>{stage.classList.toggle('on',on);$('#pvHint').textContent=on?'Move over the picture to look around':'Click the picture to zoom in';};
-  const show=i=>{at=(i+view.length)%view.length;const p=view[at];zoom(false);img.src='p/'+p[0]+'.webp';img.alt=p[1];$('#pvName').textContent=p[1];$('#pvDesc').textContent=p[3]||p[2].slice(0,-1);$('#pvPrev').style.visibility=$('#pvNext').style.visibility=view.length>1?'':'hidden';};
+  const show=i=>{at=(i+view.length)%view.length;const p=view[at];zoom(false);img.src='p/'+p[0]+'.webp?v=2';img.alt=p[1];$('#pvName').textContent=p[1];$('#pvDesc').textContent=p[3]||p[2].slice(0,-1);$('#pvPrev').style.visibility=$('#pvNext').style.visibility=view.length>1?'':'hidden';};
   const open=c=>{show(+c.dataset.i);document.documentElement.style.overflow='hidden';pv.showModal();};
   grid.addEventListener('click',e=>{const c=e.target.closest('.pc[data-i]');if(c)open(c);});
   grid.addEventListener('keydown',e=>{const c=e.target.closest('.pc[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(c);}});
